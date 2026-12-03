@@ -21,6 +21,7 @@ const CLINE_SCOPED_SUBCOMMANDS = new Set([
 	"add",
 	"install",
 	"i",
+	"a",
 	"update",
 	"remove",
 	"rm",

@@ -22,6 +22,7 @@ describe("buildSkillsArgs", () => {
 		]);
 		expect(buildSkillsArgs(["add", "owner/repo"])).toContain("cline");
 		expect(buildSkillsArgs(["i", "owner/repo"])).toContain("cline");
+		expect(buildSkillsArgs(["a", "owner/repo"])).toContain("cline");
 		expect(buildSkillsArgs(["update", "owner/repo"])).toContain("cline");
 	});
 
@@ -37,6 +38,9 @@ describe("buildSkillsArgs", () => {
 	});
 
 	it("does not inject when the user already targeted an agent", () => {
+		expect(
+			buildSkillsArgs(["a", "owner/repo", "-a", "claude-code"]),
+		).not.toContain("cline");
 		expect(
 			buildSkillsArgs(["install", "owner/repo", "--agent", "cursor"]),
 		).not.toContain("cline");
